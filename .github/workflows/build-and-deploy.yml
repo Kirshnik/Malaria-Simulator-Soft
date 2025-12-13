@@ -97,6 +97,11 @@ jobs:
         run: |
           chmode +x ./build.sh
           ./build.sh --jobs=1 --tests
+          
+      - name: Generate Docs
+        run: |
+              echo "Generating documentation..."
+              pythone3 ../ ..util/generateDoc.py
 
       - name: Checksum
         run: util/generate-checksums.sh openMalaria-${{matrix.os}}/

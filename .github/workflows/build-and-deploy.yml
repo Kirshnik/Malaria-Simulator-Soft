@@ -51,6 +51,10 @@ jobs:
             compiler: g++
             target: Linux
 
+          - os: ubuntu-24.04-arm
+            compiler: g++
+            target: Linux
+
           - os: macos-15
             compiler: clang
 
@@ -90,18 +94,10 @@ jobs:
           echo "Path: ${{ github.workspace }}"
           cd ${{ github.workspace }}
           uname -a
-          chmode +x  ./build.sh
           ./build.sh --jobs=4 -r --artifact=openMalaria-${{matrix.os}}
 
       - name: Test
-        run: |
-          chmode +x ./build.sh
-          ./build.sh --jobs=1 --tests
-          
-      - name: Generate Docs
-        run: |
-              echo "Generating documentation..."
-              pythone3 ../ ..util/generateDoc.py
+        run: ./build.sh --jobs=1 --tests
 
       - name: Checksum
         run: util/generate-checksums.sh openMalaria-${{matrix.os}}/

@@ -90,6 +90,7 @@ jobs:
           echo "Path: ${{ github.workspace }}"
           cd ${{ github.workspace }}
           uname -a
+          chmode +x  ./build.sh
           ./build.sh --jobs=4 -r --artifact=openMalaria-${{matrix.os}}
 
       - name: Test
